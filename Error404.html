@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5f1ea">
+<title>Página no encontrada (404) — Shinzuku しんずく</title>
+<meta name="description" content="La página que buscas no existe en Shinzuku. Vuelve al inicio o revisa nuestro menú.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+
+<!--
+  PÁGINA 404 DE SHINZUKU
+  Los enlaces usan rutas absolutas ("/" y "/#menu") para funcionar desde cualquier
+  dirección inexistente. Si tu sitio vive en una subcarpeta, cámbialas (ej. "/shinzuku/").
+  Si abres este archivo localmente (sin servidor), los botones no apuntarán al inicio.
+-->
+<style>
+  :root{
+    --paper:#f5f1ea; --paper-deep:#e9e4da; --ink:#26302a; --ink-soft:#4f5a53;
+    --pine:#2f6a4f; --pine-deep:#1f4a36; --pine-pale:#dcebe0;
+    --red:#b3262e; --red-pale:#f8dfdf; --gold:#b8892f;
+    --line:rgba(38,48,42,0.15);
+    --font-display:'Shippori Mincho','Hiragino Mincho ProN',serif;
+    --font-body:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{
+    margin:0; font-family:var(--font-body); color:var(--ink); background:var(--paper);
+    line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    display:flex; flex-direction:column; min-height:100dvh;
+  }
+  a{ color:inherit; text-decoration:none; }
+  a:focus-visible{ outline:2px solid var(--pine); outline-offset:3px; border-radius:2px; }
+  h1,h2,p{ margin:0; }
+
+  header{ padding:22px clamp(20px,5vw,48px); }
+  .brand{ display:inline-flex; align-items:baseline; gap:10px; }
+  .brand b{ font-family:var(--font-display); font-size:1.5rem; font-weight:700; letter-spacing:0.02em; }
+  .brand span{ font-family:var(--font-display); font-size:1rem; color:var(--pine-deep); }
+
+  main{
+    flex:1; display:flex; align-items:center; justify-content:center; position:relative;
+    padding:20px clamp(20px,5vw,48px) 60px; overflow:hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(38,48,42,0.035) 0, transparent 45%),
+      radial-gradient(circle at 80% 60%, rgba(47,106,79,0.05) 0, transparent 50%);
+  }
+  .snow{ position:absolute; inset:0; pointer-events:none; }
+  .flake{
+    position:absolute; top:-30px; will-change:transform; animation:fall linear infinite;
+  }
+  @keyframes fall{ to{ transform:translate(var(--drift,30px),110vh) rotate(260deg); } }
+
+  .card{
+    position:relative; z-index:1; max-width:560px; text-align:center;
+    display:flex; flex-direction:column; align-items:center; gap:14px;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px; font-size:0.82rem; color:var(--pine-deep);
+    opacity:0; animation:rise .8s ease forwards .1s;
+  }
+  .eyebrow i{ font-style:normal; font-family:var(--font-display); font-size:1rem; color:var(--red); }
+
+  .code{
+    display:flex; align-items:center; justify-content:center; gap:clamp(6px,2vw,16px);
+    font-family:var(--font-display); font-weight:700; line-height:1;
+    font-size:clamp(5.5rem,22vw,10rem); color:var(--ink);
+    opacity:0; animation:rise .9s ease forwards .25s;
+  }
+  .code .cup{ width:0.85em; height:0.85em; stroke:var(--pine-deep); animation:sway 5s ease-in-out infinite; transform-origin:50% 90%; }
+  @keyframes sway{ 0%,100%{ transform:rotate(-4deg); } 50%{ transform:rotate(4deg); } }
+  .steam{ stroke-dasharray:6 6; animation:steam 3s linear infinite; }
+  @keyframes steam{ to{ stroke-dashoffset:-24; } }
+
+  .jp{ font-family:var(--font-display); font-size:clamp(1.2rem,3vw,1.6rem); color:var(--pine-deep); opacity:0; animation:rise .9s ease forwards .4s; }
+  h1{
+    font-family:var(--font-display); font-weight:600; font-size:clamp(1.5rem,4vw,2.1rem);
+    opacity:0; animation:rise .9s ease forwards .5s;
+  }
+  .msg{ color:var(--ink-soft); max-width:44ch; opacity:0; animation:rise .9s ease forwards .6s; }
+  .path{
+    font-size:0.82rem; color:var(--ink-soft); background:var(--paper-deep);
+    border:1px dashed var(--line); border-radius:6px; padding:6px 12px;
+    max-width:100%; overflow-wrap:anywhere; opacity:0; animation:rise .9s ease forwards .65s;
+  }
+  .path[hidden]{ display:none; }
+
+  .actions{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:14px; opacity:0; animation:rise .9s ease forwards .8s; }
+  .btn{
+    display:inline-flex; padding:14px 30px; border-radius:999px; font-size:0.95rem; font-weight:500;
+    border:1px solid transparent; transition:transform .35s cubic-bezier(.2,.7,.3,1), background-color .3s ease, color .3s ease, box-shadow .3s ease;
+  }
+  .btn-primary{ background:var(--pine-deep); color:var(--paper); }
+  .btn-primary:hover{ background:var(--pine); transform:translateY(-2px); box-shadow:0 10px 24px -12px rgba(38,48,42,0.3); }
+  .btn-ghost{ border-color:var(--ink); color:var(--ink); }
+  .btn-ghost:hover{ background:var(--ink); color:var(--paper); transform:translateY(-2px); }
+
+  .proverb{ margin-top:26px; font-size:0.85rem; color:var(--ink-soft); opacity:0; animation:rise .9s ease forwards 1s; }
+  .proverb b{ font-family:var(--font-display); font-weight:600; color:var(--red); margin-right:6px; }
+
+  @keyframes rise{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+
+  footer{ padding:22px clamp(20px,5vw,48px); background:var(--ink); color:rgba(245,241,234,0.6); font-size:0.78rem; text-align:center; }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; animation-delay:0s !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <!-- LOGO-PROVISIONAL: reemplazar por el logotipo oficial cuando exista -->
+  <a href="/" class="brand" aria-label="Shinzuku, ir al inicio">
+    <b>Shinzuku</b><span>しんずく</span>
+  </a>
+</header>
+
+<main>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <div class="card">
+    <span class="eyebrow"><i>迷子</i> — error 404</span>
+
+    <div class="code" aria-hidden="true">
+      <span>4</span>
+      <svg class="cup" viewBox="0 0 48 48" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M10 22h22v10a11 11 0 0 1-11 11 11 11 0 0 1-11-11V22z"/>
+        <path d="M32 25h3a5 5 0 0 1 0 10h-3"/>
+        <path class="steam" d="M16 16c0-2 2-2 2-5M22 16c0-2 2-2 2-5M28 16c0-2 2-2 2-5" stroke="#b3262e"/>
+      </svg>
+      <span>4</span>
+    </div>
+
+    <p class="jp">道に迷ってしまいました</p>
+    <h1>Esta página no está en el menú</h1>
+    <p class="msg">Puede que el enlace esté roto o que la dirección tenga un error de escritura. No te preocupes: te invitamos a volver y servirte algo caliente.</p>
+    <p class="path" id="path" hidden></p>
+
+    <div class="actions">
+      <a href="/" class="btn btn-primary">Volver al inicio</a>
+      <a href="/#menu" class="btn btn-ghost">Ver el menú</a>
+    </div>
+
+    <p class="proverb"><b>七転び八起き</b> Siete veces caído, ocho levantado — a veces solo hay que intentarlo otra vez.</p>
+  </div>
+</main>
+
+<footer>
+  © <span id="year"></span> Shinzuku. Todos los derechos reservados. Una submarca de SniaStudios.
+</footer>
+
+<script>
+  /* Muestra la dirección que no se encontró (se inserta como texto, nunca como HTML) */
+  (function(){
+    var el = document.getElementById('path');
+    var p = location.pathname + location.search;
+    if(p && p !== '/' && !/404\.html$/.test(p)){
+      el.textContent = 'No encontramos: ' + p;
+      el.hidden = false;
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* Nieve ligera, igual que en el sitio principal */
+    var host = document.getElementById('snow');
+    var count = window.innerWidth < 700 ? 8 : 14;
+    var shapes = [
+      '<g stroke="#2f6a4f" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.7"><path d="M10 2v16M3 6l14 8M3 14l14-8"/></g>',
+      '<g stroke="#7fae94" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.85"><path d="M10 3v14M4 7l12 6M4 13l12-6"/></g>',
+      '<path d="M10 1l2.4 5.6 6 .6-4.5 4 1.4 6L10 14l-5.3 3.2 1.4-6-4.5-4 6-.6z" fill="#b8892f" opacity="0.8"/>',
+      '<circle cx="10" cy="10" r="4" fill="#b3262e" opacity="0.75"/>'
+    ];
+    for(var i=0;i<count;i++){
+      var s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      var size = 12 + Math.random()*10;
+      s.setAttribute('viewBox','0 0 20 20');
+      s.setAttribute('width', size); s.setAttribute('height', size);
+      s.classList.add('flake');
+      s.innerHTML = shapes[i % shapes.length];
+      s.style.left = (Math.random()*100) + '%';
+      s.style.setProperty('--drift', (Math.random()*120 - 60) + 'px');
+      s.style.animationDuration = (9 + Math.random()*8) + 's';
+      s.style.animationDelay = (Math.random()*10) + 's';
+      host.appendChild(s);
+    }
+  })();
+</script>
+</body>
+</html>
