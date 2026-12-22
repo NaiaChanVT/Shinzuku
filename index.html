@@ -11,6 +11,8 @@
 <meta property="og:title" content="Shinzuku しんずく — Cafetería japonesa">
 <meta property="og:description" content="Café de especialidad, té matcha y postres japoneses en Silao, Guanajuato. Edición Navidad. Una submarca de SniaStudios.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://shinzuku.com/">
+<link rel="canonical" href="https://shinzuku.com/">
 <meta property="og:locale" content="es_MX">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -206,33 +208,83 @@
   .nav-links a:hover::after{ right:0; }
 
   .nav-cta{ display:flex; align-items:center; gap:12px; }
+  .brand{ position:relative; z-index:3; }
+
+  /* Botón hamburguesa animado (solo móvil) */
   .nav-toggle{
-    display:none; width:42px; height:42px; border-radius:50%; border:1px solid var(--line);
-    background:transparent; align-items:center; justify-content:center;
+    display:none; position:relative; z-index:3; width:44px; height:44px; border-radius:50%;
+    border:1px solid var(--line); background:transparent; align-items:center; justify-content:center;
+    transition:background-color .3s ease, border-color .3s ease;
   }
-  .nav-toggle span, .nav-toggle::before, .nav-toggle::after{ display:none; }
-  .nav-toggle svg{ width:20px; height:20px; }
+  .nav-toggle:hover{ background:var(--paper-deep); }
+  .nav-toggle .bars{ position:relative; width:18px; height:12px; display:block; }
+  .nav-toggle .bars i{
+    position:absolute; left:0; right:0; height:1.5px; background:var(--ink); border-radius:2px;
+    transition:transform .45s cubic-bezier(.2,.7,.3,1), opacity .25s ease;
+  }
+  .nav-toggle .bars i:nth-child(1){ top:0; }
+  .nav-toggle .bars i:nth-child(2){ top:5px; }
+  .nav-toggle .bars i:nth-child(3){ top:10px; }
+  .nav-toggle[aria-expanded="true"] .bars i:nth-child(1){ transform:translateY(5px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .bars i:nth-child(2){ opacity:0; transform:scaleX(0); }
+  .nav-toggle[aria-expanded="true"] .bars i:nth-child(3){ transform:translateY(-5px) rotate(-45deg); }
+
+  /* Enlace activo según la sección visible */
+  .nav-links a.is-active{ color:var(--matcha-deep); }
+  .nav-links a.is-active::after{ right:0; }
+
+  .nav-links .nav-jp, .nav-mobile-foot{ display:none; }
 
   @media (max-width: 880px){
-    .nav-links{
-      position:fixed; inset:0; top:0; height:100dvh; width:min(320px,84vw);
-      left:auto; right:0; background:var(--paper);
-      flex-direction:column; align-items:flex-start; justify-content:center;
-      padding:40px clamp(28px,8vw,40px); gap:26px;
-      transform:translateX(100%); transition:transform .45s cubic-bezier(.2,.7,.3,1);
-      box-shadow:-10px 0 30px -18px var(--shadow-ink);
-    }
-    .nav-links.is-open{ transform:translateX(0); }
-    .nav-links a{ font-size:1.15rem; }
     .nav-toggle{ display:inline-flex; }
     .nav-cta .btn-small-desktop{ display:none; }
-  }
 
-  .nav-scrim{
-    position:fixed; inset:0; background:rgba(38,48,42,0.35); z-index:480;
-    opacity:0; pointer-events:none; transition:opacity .35s ease;
+    /* Menú a pantalla completa con apertura circular desde el botón */
+    .nav-links{
+      position:fixed; inset:0; z-index:2; width:100%; height:100dvh;
+      flex-direction:column; align-items:stretch; justify-content:center; gap:0;
+      padding:96px clamp(28px,9vw,56px) 40px; overflow-y:auto;
+      background:var(--paper);
+      background-image:
+        radial-gradient(circle at 15% 85%, var(--matcha-pale) 0, transparent 45%),
+        radial-gradient(circle at 90% 10%, var(--sakura-pale) 0, transparent 40%);
+      visibility:hidden;
+      clip-path:circle(0 at calc(100% - 42px) 38px);
+      transition:clip-path .7s cubic-bezier(.7,0,.2,1), visibility 0s linear .7s;
+    }
+    .nav-links.is-open{
+      visibility:visible;
+      clip-path:circle(150% at calc(100% - 42px) 38px);
+      transition:clip-path .7s cubic-bezier(.7,0,.2,1), visibility 0s;
+    }
+    .nav-links > a{
+      display:flex; align-items:baseline; justify-content:space-between; gap:14px;
+      padding:15px 0; border-bottom:1px solid var(--line);
+      font-family:var(--font-display); font-size:clamp(1.5rem,6.6vw,2rem); font-weight:600;
+      opacity:0; transform:translateY(18px);
+      transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.3,1), color .3s ease;
+    }
+    .nav-links > a::after{ display:none; }
+    .nav-links > a .nav-jp{
+      display:inline; font-size:0.85rem; font-weight:400; color:var(--matcha-deep); text-align:right;
+    }
+    .nav-links > a.is-active{ color:var(--sakura-deep); }
+    .nav-links.is-open > a{ opacity:1; transform:none; }
+    .nav-links.is-open > a:nth-child(1){ transition-delay:.25s; }
+    .nav-links.is-open > a:nth-child(2){ transition-delay:.30s; }
+    .nav-links.is-open > a:nth-child(3){ transition-delay:.35s; }
+    .nav-links.is-open > a:nth-child(4){ transition-delay:.40s; }
+    .nav-links.is-open > a:nth-child(5){ transition-delay:.45s; }
+    .nav-links.is-open > a:nth-child(6){ transition-delay:.50s; }
+    .nav-links.is-open > a:nth-child(7){ transition-delay:.55s; }
+
+    .nav-mobile-foot{
+      display:block; margin-top:30px; font-size:0.85rem; color:var(--ink-soft);
+      opacity:0; transition:opacity .5s ease;
+    }
+    .nav-mobile-foot p + p{ margin-top:4px; }
+    .nav-links.is-open .nav-mobile-foot{ opacity:1; transition-delay:.7s; }
   }
-  .nav-scrim.is-open{ opacity:1; pointer-events:auto; }
 
   /* =====================================================================
      5. HERO
@@ -669,6 +721,41 @@
   }
 
   /* =====================================================================
+     15b. AVISO DE COOKIES
+     ===================================================================== */
+  .cookie-banner{
+    position:fixed; left:50%; bottom:20px; z-index:450;
+    width:min(760px, calc(100% - 32px)); transform:translate(-50%,24px); opacity:0;
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-m);
+    box-shadow:0 24px 50px -24px var(--shadow-ink); padding:18px 20px;
+    display:flex; align-items:center; gap:18px;
+    transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.3,1);
+  }
+  .cookie-banner[hidden]{ display:none; }
+  .cookie-banner.is-visible{ opacity:1; transform:translate(-50%,0); }
+  .cookie-icon{
+    flex-shrink:0; width:46px; height:46px; border-radius:50%; background:var(--sakura-pale);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .cookie-icon svg{ width:26px; height:26px; stroke:var(--sakura-deep); }
+  .cookie-text{ flex:1; font-size:0.88rem; color:var(--ink-soft); }
+  .cookie-text strong{ color:var(--ink); font-family:var(--font-display); font-size:1rem; }
+  .cookie-text .jp{ font-family:var(--font-display); color:var(--matcha-deep); margin-left:6px; font-size:0.85rem; }
+  .cookie-text p + p{ margin-top:4px; }
+  .link-btn{
+    background:none; border:none; padding:0; font:inherit; color:var(--matcha-deep);
+    text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+  }
+  .link-btn:hover{ color:var(--sakura-deep); }
+  .cookie-actions{ display:flex; gap:10px; flex-shrink:0; }
+  @media (max-width:640px){
+    .cookie-banner{ flex-direction:column; align-items:stretch; gap:14px; bottom:12px; padding:18px; }
+    .cookie-icon{ display:none; }
+    .cookie-actions .btn{ flex:1; justify-content:center; }
+    body.has-cookie .to-top{ bottom:190px; }
+  }
+
+  /* =====================================================================
      16. TOAST (formulario)
      ===================================================================== */
   .toast{
@@ -726,12 +813,12 @@
   <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke-width="1.5"/><line x1="12" y1="11" x2="12" y2="16.5" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></symbol>
   <symbol id="icon-menu" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7" stroke-width="1.6" stroke-linecap="round"/><line x1="4" y1="12" x2="20" y2="12" stroke-width="1.6" stroke-linecap="round"/><line x1="4" y1="17" x2="20" y2="17" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="icon-close" viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19" stroke-width="1.6" stroke-linecap="round"/><line x1="19" y1="5" x2="5" y2="19" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="icon-cookie" viewBox="0 0 48 48"><path d="M24 6a18 18 0 1 0 18 18 7 7 0 0 1-7-7 7 7 0 0 1-7-7 4 4 0 0 1-4-4z" fill="none" stroke-width="1.6" stroke-linejoin="round"/><circle cx="17" cy="20" r="1.6" fill="currentColor" stroke="none"/><circle cx="21" cy="31" r="1.6" fill="currentColor" stroke="none"/><circle cx="31" cy="30" r="1.6" fill="currentColor" stroke="none"/><circle cx="29" cy="15" r="1.2" fill="currentColor" stroke="none"/></symbol>
   <symbol id="icon-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs>
 </svg>
 
 <!-- ============================= NAVBAR ============================= -->
-<div class="nav-scrim" id="navScrim"></div>
 <header class="navbar" id="navbar">
   <div class="container nav-inner">
     <a href="#inicio" class="brand" aria-label="Shinzuku, ir al inicio">
@@ -741,19 +828,23 @@
     </a>
 
     <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
-      <a href="#sobre">Sobre nosotros</a>
-      <a href="#menu">Menú</a>
-      <a href="#temporada">Temporada</a>
-      <a href="#galeria">Galería</a>
-      <a href="#reseñas">Reseñas</a>
-      <a href="#horarios">Horarios</a>
-      <a href="#encuentranos">Encuéntranos</a>
+      <a href="#sobre">Sobre nosotros<span class="nav-jp jp">私たちについて</span></a>
+      <a href="#menu">Menú<span class="nav-jp jp">メニュー</span></a>
+      <a href="#temporada">Temporada<span class="nav-jp jp">季節限定</span></a>
+      <a href="#galeria">Galería<span class="nav-jp jp">ギャラリー</span></a>
+      <a href="#reseñas">Reseñas<span class="nav-jp jp">口コミ</span></a>
+      <a href="#horarios">Horarios<span class="nav-jp jp">営業時間</span></a>
+      <a href="#encuentranos">Encuéntranos<span class="nav-jp jp">私たちを見つける</span></a>
+      <div class="nav-mobile-foot">
+        <p>Silao, Guanajuato, México</p>
+        <p>Una submarca de SniaStudios.</p>
+      </div>
     </nav>
 
     <div class="nav-cta">
       <a href="#menu" class="btn btn-primary btn-small btn-small-desktop">Ver el menú</a>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú de navegación">
-        <svg><use href="#icon-menu"></use></svg>
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
     </div>
   </div>
@@ -1053,6 +1144,7 @@
       <button type="button" data-legal="notice">Aviso legal</button>
       <button type="button" data-legal="copyright">Derechos de autor</button>
       <button type="button" data-legal="ip">Propiedad intelectual</button>
+      <button type="button" id="cookiePrefs">Preferencias de cookies</button>
     </div>
   </div>
   <div class="container" style="padding-bottom:36px;">
@@ -1068,6 +1160,18 @@
   <div class="modal-box">
     <button class="modal-close" id="modalClose" aria-label="Cerrar"><svg><use href="#icon-close"></use></svg></button>
     <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies" hidden>
+  <div class="cookie-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><use href="#icon-cookie"></use></svg></div>
+  <div class="cookie-text">
+    <p><strong>Usamos cookies</strong><span class="jp">クッキー</span></p>
+    <p>Este sitio puede usar cookies y almacenamiento local para recordar tus preferencias y mejorar tu experiencia. Más información en nuestra <button type="button" class="link-btn" data-legal="privacy">política de privacidad</button>.</p>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-ghost btn-small" id="cookieReject">Rechazar</button>
+    <button type="button" class="btn btn-primary btn-small" id="cookieAccept">Aceptar</button>
   </div>
 </div>
 
@@ -1181,31 +1285,83 @@ const SHINZUKU_DATA = {
 
   const fmtPrice = (n) => `$${n.toFixed(0)}`;
 
-  /* ---------- Navbar scroll + móvil ---------- */
+  /* ---------- Navbar, navegación suave (URL limpia) y menú móvil ---------- */
   const navbar = document.getElementById('navbar');
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
-  const navScrim = document.getElementById('navScrim');
   const toTop = document.getElementById('toTop');
+  const mqDesktop = window.matchMedia('(min-width: 881px)');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   window.addEventListener('scroll', () => {
     navbar.classList.toggle('is-scrolled', window.scrollY > 30);
     toTop.classList.toggle('is-visible', window.scrollY > 700);
   }, { passive:true });
 
-  function closeNav(){
-    navLinks.classList.remove('is-open');
-    navScrim.classList.remove('is-open');
-    navToggle.setAttribute('aria-expanded','false');
-  }
-  navToggle.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('is-open');
-    navScrim.classList.toggle('is-open', open);
+  function setNav(open){
+    navLinks.classList.toggle('is-open', open);
     navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    document.body.style.overflow = open ? 'hidden' : '';
+    if(open){
+      const first = navLinks.querySelector('a');
+      if(first) first.focus({ preventScroll:true });
+    }
+  }
+  navToggle.addEventListener('click', () => setNav(!navLinks.classList.contains('is-open')));
+  mqDesktop.addEventListener('change', (e) => { if(e.matches) setNav(false); });
+
+  document.addEventListener('keydown', (e) => {
+    if(!navLinks.classList.contains('is-open')) return;
+    if(e.key === 'Escape'){ setNav(false); navToggle.focus(); return; }
+    if(e.key === 'Tab'){
+      const items = [navToggle, ...navLinks.querySelectorAll('a')];
+      const first = items[0], last = items[items.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
   });
-  navScrim.addEventListener('click', closeNav);
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
-  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  /* Desplazamiento suave sin añadir "#sección" a la dirección: la URL siempre queda en https://shinzuku.com/ */
+  function goTo(id, instant){
+    const el = id ? document.getElementById(id) : null;
+    const top = (!el || id === 'inicio') ? 0 : el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top, behavior: (instant || prefersReduced.matches) ? 'auto' : 'smooth' });
+    if(el && id === 'main'){ el.setAttribute('tabindex','-1'); el.focus({ preventScroll:true }); }
+  }
+  function cleanUrl(){
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(err){}
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    const raw = a.getAttribute('href').slice(1);
+    if(!raw) return;
+    e.preventDefault();
+    if(navLinks.classList.contains('is-open')) setNav(false);
+    goTo(decodeURIComponent(raw));
+    cleanUrl();
+  });
+  /* Si alguien llega con un "#" (por ejemplo desde la página 404), se desplaza y se limpia la dirección */
+  window.addEventListener('load', () => {
+    if(location.hash){
+      const id = decodeURIComponent(location.hash.slice(1));
+      goTo(id, true);
+      cleanUrl();
+    }
+  });
+  toTop.addEventListener('click', () => { goTo('inicio'); cleanUrl(); });
+
+  /* Enlace activo según la sección visible */
+  const spyLinks = Array.from(navLinks.querySelectorAll('a[href^="#"]'));
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if(en.isIntersecting){
+        spyLinks.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === '#' + en.target.id));
+      }
+    });
+  }, { rootMargin:'-45% 0px -50% 0px' });
+  spyLinks.forEach(l => { const t = document.getElementById(l.getAttribute('href').slice(1)); if(t) spy.observe(t); });
 
   /* ---------- Pétalos de sakura cayendo (sutil) ---------- */
   const petalHost = document.getElementById('heroPetals');
@@ -1445,6 +1601,9 @@ const SHINZUKU_DATA = {
         </ul>
         <h4>Uso de los datos</h4>
         <p>Utilizamos la información recibida únicamente para responder dudas, comentarios o solicitudes, y no la compartimos con terceros ajenos a la operación de Shinzuku sin tu consentimiento, salvo obligación legal.</p>
+        <h4>Cookies y almacenamiento local</h4>
+        <p>Este sitio puede utilizar cookies y almacenamiento local del navegador para recordar tu elección sobre cookies y mejorar tu experiencia. Puedes aceptar o rechazar su uso en el aviso que aparece en pantalla y cambiar tu decisión en cualquier momento desde "Preferencias de cookies" en el pie de página.</p>
+        <p>Además, el sitio carga tipografías desde Google Fonts, un servicio de terceros que puede recibir tu dirección IP al solicitar los archivos de fuente.</p>
         <h4>Derechos ARCO</h4>
         <p>Puedes solicitar el acceso, rectificación, cancelación u oposición al tratamiento de tus datos personales escribiendo a <span class="modal-editable">contacto@shinzuku.mx</span>.</p>
         <p><span class="modal-editable">Texto editable</span> — se recomienda validar este aviso de privacidad con un especialista conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares antes de operar formalmente.</p>
@@ -1541,13 +1700,44 @@ const SHINZUKU_DATA = {
     document.body.style.overflow = '';
     if(lastFocused) lastFocused.focus();
   }
-  document.getElementById('legalLinks').addEventListener('click', (e) => {
+  document.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-legal]');
     if(btn) openModal(btn.dataset.legal);
   });
   modalClose.addEventListener('click', closeModal);
   modalOverlay.addEventListener('click', (e) => { if(e.target === modalOverlay) closeModal(); });
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && modalOverlay.classList.contains('is-open')) closeModal(); });
+
+  /* ---------- Aviso de cookies ---------- */
+  const COOKIE_KEY = 'shinzuku-cookie-consent';
+  const cookieBanner = document.getElementById('cookieBanner');
+  function readConsent(){ try{ return localStorage.getItem(COOKIE_KEY); }catch(err){ return null; } }
+  function saveConsent(v){ try{ localStorage.setItem(COOKIE_KEY, v); }catch(err){} }
+  function showCookieBanner(){
+    cookieBanner.hidden = false;
+    document.body.classList.add('has-cookie');
+    requestAnimationFrame(() => requestAnimationFrame(() => cookieBanner.classList.add('is-visible')));
+  }
+  function hideCookieBanner(){
+    cookieBanner.classList.remove('is-visible');
+    document.body.classList.remove('has-cookie');
+    setTimeout(() => { cookieBanner.hidden = true; }, 500);
+  }
+  function applyConsent(value){
+    if(value === 'accepted'){
+      /* AQUÍ puedes cargar herramientas opcionales (por ejemplo Google Analytics)
+         para que solo se activen si la persona aceptó las cookies. */
+    }
+  }
+  document.getElementById('cookieAccept').addEventListener('click', () => {
+    saveConsent('accepted'); applyConsent('accepted'); hideCookieBanner(); showToast('Preferencias de cookies guardadas');
+  });
+  document.getElementById('cookieReject').addEventListener('click', () => {
+    saveConsent('rejected'); hideCookieBanner(); showToast('Preferencias de cookies guardadas');
+  });
+  document.getElementById('cookiePrefs').addEventListener('click', showCookieBanner);
+  const savedConsent = readConsent();
+  if(savedConsent){ applyConsent(savedConsent); } else { setTimeout(showCookieBanner, 1200); }
 
   /* ---------- Año dinámico en el copyright ---------- */
   document.getElementById('footerYear').textContent = new Date().getFullYear();

@@ -2,6 +2,6 @@ PARA SUBIR Y ACTUALIZAR SE DEBE DE ABRIR UNA TERMINAL Y PONERLA EN BAASH Y DESPU
 
 git add .
 
-git commit -m. "mensaje de actualizacion"
+git commit -m "mensaje de actualizacion"
 
 git push
