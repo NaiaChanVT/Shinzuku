@@ -6,4 +6,21 @@ git commit -m "mensaje de actualizacion"
 
 git push
 
-m
+El problema es que tu Mac y GitHub tienen historiales diferentes. Tu Mac tiene dos commits que todavía no subiste, pero GitHub también tiene cambios que tu Mac no ha descargado.
+Primero: hay un mensaje que puedes ignorar
+The default interactive shell is now zsh.
+
+
+No es un error de Git. Es simplemente un aviso de macOS sobre su terminal.
+Segundo: vamos a sincronizar ambos lados
+En la terminal de VS Code, ejecuta este comando:
+git pull --rebase origin main
+
+
+Esto intentará descargar los cambios de GitHub y colocar tus dos commits locales encima de ellos.
+
+Si termina correctamente, ejecuta:
+git push origin main
+
+
+Con eso deberían subirse tus cambios.
